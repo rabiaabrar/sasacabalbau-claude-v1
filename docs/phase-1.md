@@ -7,11 +7,18 @@ Get in the car, Bedtime routine and Wake up kids. Leave the Google versions on u
 - [x] Save the backup encryption key in `home-assistant/backup-key.yaml` on the PC (git ignores it), and keep a second copy somewhere else.
 
 ## 2. Set up Google announcements
-- [x] Follow the [Google Assistant SDK instructions](https://www.home-assistant.io/integrations/google_assistant_sdk/), using the same Google account as Google Home.
-- [x] Enable the Google Assistant API in the same Google Cloud project. If it is off, HA says "Failed to send command".
-- [x] Publish the Google Cloud app when the instructions reach that step. Left in "Testing", the sign-in expires every 7 days.
-- [x] Stop if it asks you to open HA to the internet.
+Home Assistant signs in to Google through a Google Cloud (GCP) project. We used Google's **Personal mode**, which the Home Assistant instructions don't mention.
+
+- [x] Create the project and OAuth client in [Personal mode](https://support.google.com/cloud/answer/15549945), signed in with the same Google account as Google Home. The client type is Web application, and the redirect URI is `https://my.home-assistant.io/redirect/oauth`.
+- [x] Enable the Google Assistant API in that project. If it is off, HA says "Failed to send command".
+- [x] Add the [Google Assistant SDK integration](https://www.home-assistant.io/integrations/google_assistant_sdk/) in HA, and enter the client ID and secret there. They don't go in this repo or in `secrets.yaml`.
 - [x] Test: **Developer tools > Actions**, choose `notify.google_assistant_sdk`, and send the message "Testing". Both speakers should say it.
+
+What Personal mode means, according to Google:
+- Skip the consent screen audience and **Publish app** steps in the HA instructions. They are for "External" projects.
+- The sign-in doesn't have the 7-day expiry that External projects have while in "Testing".
+- Only the Google account that created the project can sign in. Any other account gets a `client_user_mismatch` error.
+- It can't be changed to External or Internal later. That would need a new project.
 
 ## 3. Add the private settings
 - [ ] Using the File editor add-on, paste the contents of `home-assistant/secrets.yaml` from the PC (git ignores it) below what is already in `/config/secrets.yaml`. To start from scratch, copy `secrets.example.yaml`.

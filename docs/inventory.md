@@ -24,5 +24,5 @@ Starts once phase 1 is working. These stay in Google Home until then.
 
 ## Differences from Google Home
 
-- **Announcements** go through the Google Assistant SDK integration, which still has to be set up. They all use `script.announce`.
+- **Announcements** go through the Google Assistant SDK integration, which is set up and tested. They all use `script.announce`.
 - **Wake-up music** is the Fun Kids radio station instead of "Play happy music". Fun Kids Pop Hits, the first choice, isn't listed in Radio Browser.
