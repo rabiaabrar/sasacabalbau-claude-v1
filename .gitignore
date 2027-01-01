@@ -1,5 +1,6 @@
 # Home Assistant secrets and local state: never commit
 secrets.yaml
+backup-key.yaml
 .storage/
 .cloud/
 *.db

@@ -1,0 +1,5 @@
+# Made-up value. Copy this file to backup-key.yaml, which git ignores,
+# and put the real key there. Without the key, an encrypted Home Assistant
+# backup can't be restored, so keep a second copy somewhere other than this PC.
+# Find it in Home Assistant under Settings > System > Backups.
+backup_encryption_key: "XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"

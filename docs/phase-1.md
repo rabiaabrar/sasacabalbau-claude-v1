@@ -4,6 +4,7 @@ Get in the car, Bedtime routine and Wake up kids. Leave the Google versions on u
 
 ## 1. Back up
 - [ ] In HA: **Settings > System > Backups**, and make a full backup.
+- [ ] Save the backup encryption key in `home-assistant/backup-key.yaml` on the PC (git ignores it), and keep a second copy somewhere else.
 
 ## 2. Set up Google announcements
 - [ ] Follow the [Google Assistant SDK instructions](https://www.home-assistant.io/integrations/google_assistant_sdk/), using the same Google account as Google Home.
@@ -12,7 +13,7 @@ Get in the car, Bedtime routine and Wake up kids. Leave the Google versions on u
 - [ ] Test: **Developer tools > Actions**, choose `notify.google_assistant_sdk`, and send the message "Testing". Both speakers should say it.
 
 ## 3. Add the private settings
-- [ ] Using the File editor add-on, add the private values to the end of `/config/secrets.yaml`. The names needed are in `home-assistant/secrets.example.yaml`.
+- [ ] Using the File editor add-on, paste the contents of `home-assistant/secrets.yaml` from the PC (git ignores it) below what is already in `/config/secrets.yaml`. To start from scratch, copy `secrets.example.yaml`.
 
 ## 4. Get the files onto the Green
 This needs the files merged to `main` on GitHub.
