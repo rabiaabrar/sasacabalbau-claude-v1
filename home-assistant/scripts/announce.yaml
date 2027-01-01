@@ -1,0 +1,24 @@
+# The one place that sends a spoken message to the Google speakers.
+# Needs the Google Assistant SDK integration. If that ever stops working,
+# change only this file to use text-to-speech instead.
+announce:
+  alias: Announce on speakers
+  mode: queued
+  fields:
+    message:
+      description: What to say
+      required: true
+    rooms:
+      description: Google Home room names. Leave out for every speaker.
+  sequence:
+    - choose:
+        - conditions: "{{ rooms is defined and rooms }}"
+          sequence:
+            - action: notify.google_assistant_sdk
+              data:
+                message: "{{ message }}"
+                target: "{{ rooms }}"
+      default:
+        - action: notify.google_assistant_sdk
+          data:
+            message: "{{ message }}"

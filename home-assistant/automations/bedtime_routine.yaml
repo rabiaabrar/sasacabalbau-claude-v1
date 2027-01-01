@@ -1,0 +1,41 @@
+- id: sasa_bedtime_routine
+  alias: Bedtime routine
+  mode: single
+  triggers:
+    - trigger: time
+      id: school_night
+      at: !secret bedtime_school_night
+    - trigger: time
+      id: weekend
+      at: !secret bedtime_weekend
+  conditions:
+    - condition: or
+      conditions:
+        - condition: and
+          conditions:
+            - condition: trigger
+              id: school_night
+            - condition: time
+              weekday: [sun, mon, tue, wed, thu]
+        - condition: and
+          conditions:
+            - condition: trigger
+              id: weekend
+            - condition: time
+              weekday: [fri, sat]
+  actions:
+    - action: media_player.volume_set
+      continue_on_error: true
+      target:
+        entity_id: media_player.lounge_speaker
+      data:
+        volume_level: 0.5
+    - action: media_player.volume_set
+      continue_on_error: true
+      target:
+        entity_id: !secret child_speaker
+      data:
+        volume_level: 0.4
+    - action: script.announce
+      data:
+        message: !secret bedtime_message

@@ -1,0 +1,19 @@
+# Home Assistant secrets and local state: never commit
+secrets.yaml
+.storage/
+.cloud/
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+
+# Keys and tokens
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Original Google Home exports: contain names and family schedule
+google-home/

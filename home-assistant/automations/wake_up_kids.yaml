@@ -1,0 +1,26 @@
+- id: sasa_wake_up_kids
+  alias: Wake up kids
+  mode: single
+  triggers:
+    - trigger: time
+      at:
+        - !secret wake_up_time_1
+        - !secret wake_up_time_2
+        - !secret wake_up_time_3
+  conditions:
+    - condition: time
+      weekday: [mon, tue, wed, thu, fri]
+  actions:
+    - action: media_player.volume_set
+      continue_on_error: true
+      target:
+        entity_id: !secret child_speaker
+      data:
+        volume_level: 0.45
+    # Fun Kids, from Home Assistant's built-in Radio Browser
+    - action: media_player.play_media
+      target:
+        entity_id: !secret child_speaker
+      data:
+        media_content_id: media-source://radio_browser/36a7d229-8cc2-44b9-82ec-c6065918818e
+        media_content_type: audio/mpeg

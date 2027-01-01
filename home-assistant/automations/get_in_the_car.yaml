@@ -1,0 +1,18 @@
+- id: sasa_get_in_the_car
+  alias: Get in the car
+  mode: single
+  triggers:
+    - trigger: time
+      at: !secret get_in_the_car_time
+  conditions:
+    - condition: time
+      weekday: [mon, tue, wed, thu, fri]
+  actions:
+    - action: media_player.turn_off
+      # If the TV is unreachable, still make the announcement.
+      continue_on_error: true
+      target:
+        entity_id: media_player.living_room_lounge_tv
+    - action: script.announce
+      data:
+        message: !secret get_in_the_car_message
